@@ -52,7 +52,7 @@ def part2(program: str) -> str:
 
 
 if __name__ == '__main__':
-    input = ''
+    input = None
     
     with open('src/2026/resources/day2/real.txt', 'r') as buf:
         input = buf.read()

@@ -10,7 +10,7 @@ def test(inputs_and_expected: list[tuple[str, int]], program) -> str:
         attempted += 1
 
 
-    message = f'{attempted - len(failure_messages)} / {attempted} succeeded'
+    message = f'{attempted - len(failure_messages)} / {attempted} passed'
     
     if len(failure_messages) > 0:
         message += f'\n{failure_messages}'

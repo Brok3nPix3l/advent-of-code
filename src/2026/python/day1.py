@@ -5,8 +5,6 @@ from helper import test
 
 
 def part1(input: str) -> int:
-    # lines = [l.replace('\n', '') for l in input]
-    # print(lines)
     c = Counter(input)
     mc = [int(id) for id, _ in c.most_common(3)]
     # print(mc)
@@ -15,8 +13,6 @@ def part1(input: str) -> int:
 
 
 def part2(input: str) -> int:
-    # lines = [l.replace('\n', '') for l in input]
-    # print(lines)
     c = Counter(input)
     n = len(c)
     lc = [int(id) for id, _ in c.most_common()[n - 3:]]
