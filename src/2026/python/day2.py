@@ -6,36 +6,31 @@ from helper import test
 
 COLORS = 'roygbv'
 
-
-def part1(program: str) -> str:
-    steps = 0
-    
-    for c in program:
-        steps += 1
-        # print(f'c={c}')
-        cur_color = COLORS[steps % len(COLORS)]
-        # print(f'cur_color={cur_color} steps={steps}')
-        while cur_color != c:
-            steps += 1
-            cur_color = COLORS[steps % len(COLORS)]
-            # print(f'cur_color={cur_color} steps={steps}')
-
-    return steps
-
-
-def part2(program: str) -> str:
-    steps = 0
-
+def construct_next_color_distances_dict():
     next_color_distances = defaultdict(dict)
-
+    
     for i, c in enumerate(COLORS):
         for j in range(i + 1, i + 7):
             c2 = COLORS[j % len(COLORS)]
             # print(f'{c} -> {c2} in {j - i} steps')
             next_color_distances[c][c2] = j - i
 
-    # print(next_color_distances)
+    return next_color_distances
+
+NEXT_COLOR_DISTANCES = construct_next_color_distances_dict()
+
+
+def part1(program: str) -> str:
+    steps = 0
     
+    for c in program:
+        steps += NEXT_COLOR_DISTANCES[COLORS[steps % len(COLORS)]][c]
+
+    return steps
+
+
+def part2(program: str) -> str:
+    steps = 0
     counter = Counter(program)
 
     optimized_program = ''
@@ -43,7 +38,7 @@ def part2(program: str) -> str:
         if c not in counter:
             continue
 
-        steps += next_color_distances[COLORS[steps % len(COLORS)]][c] + 6 * (counter[c] - 1)
+        steps += NEXT_COLOR_DISTANCES[COLORS[steps % len(COLORS)]][c] + 6 * (counter[c] - 1)
         optimized_program += c * counter[c]
     
     
