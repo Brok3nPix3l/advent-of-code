@@ -4,3 +4,4 @@
 /target/
 /my-app.iml
 __pycache__/
+.vscode

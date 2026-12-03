@@ -28,7 +28,7 @@ def part2(input: str) -> int:
     # print(rows)
     WIDTH = len(rows)
     LENGTH = len(rows[0])
-    squares = 0
+    squares = set()
     
     for y, row in enumerate(rows):
         for x, cell in enumerate(row):
@@ -39,82 +39,91 @@ def part2(input: str) -> int:
             # print(f'x={x} y={y}')
             for x2 in range(x + 1, WIDTH):
                 if rows[y][x2] == '#':
+                    # print(f'x2={x2} y={y}')
                     offset = x2 - x
-                    if rows[y][x + offset] == '#' and rows[y + offset][x] == '#' and rows[y + offset][x + offset] == '#':
-                        squares += 1
+                    if bounds_safe_lookup(y + offset, x, rows) == '#' and bounds_safe_lookup(y + offset, x + offset, rows) == '#':
+                        squares.add(tuple(sorted([(x, y), (x2, y), (y + offset, x), (y + offset, x + offset)])))
 
             for y2 in range(y + 1, LENGTH):
-                for x2 in range(WIDTH):
+                for x2 in range(x + 1, WIDTH):
                     if rows[y2][x2] == '#':
+                        # print(f'x2={x2} y2={y2}')
                         dx = x2 - x
                         dy = y2 - y
 
-                        if rows[y2 + dx][x2 - dy] == '#' and rows[y2 + dx][x - dy] == '#':
-                            squares += 1
+                        if bounds_safe_lookup(y2 + dx, x2 - dy, rows) == '#' and bounds_safe_lookup(y + dx, x - dy, rows) == '#':
+                            squares.add(tuple(sorted([(x, y), (x2, y2), (y2 + dx, x2 - dy), (y2 + dx, x - dy)])))
 
-    return squares
+    return len(squares)
+
+
+def bounds_safe_lookup(y: int, x: int, l: list[str]) -> str | None:
+    if 0 <= y < len(l) and 0 <= x < len(l[y]):
+        return l[y][x]
+
+    return None
 
 
 if __name__ == '__main__':
-#     input = None
+    input = None
     
-#     with open('src/2026/resources/day3/real.txt', 'r') as buf:
-#         input = buf.read()
+    with open('src/2026/resources/day3/real.txt', 'r') as buf:
+        input = buf.read()
 
-#     print(f'part 1: {test([
-#         ("""#...#
-# .....
-# .....
-# .....
-# #...#""", 1),
-#         (""".#..#
-# .....
-# .....
-# .#..#
-# .....""", 1),
-#         (""".....
-# .....
-# .##..
-# .##..
-# .....""", 1),
-#         ("""#.###
-# .##.#
-# ##.##
-# .#.#.
-# .##.#""", 1),
-#         ("""#..#
-# .##.
-# .##.
-# #..#""", 2),
-#         ("""#...#
-# .....
-# ..#.#
-# .....
-# #.#.#""", 2),
-#         ("""#...#..
-# .......
-# ..#...#
-# .......
-# #...#..
-# .......
-# ..#...#""", 2),
-#         (""".##..
-# .##.#
-# .....
-# #.##.
-# ..##.""", 2),
-#         ("""#.#.#
-# .....
-# #.#.#
-# .....
-# #.#.#""", 5),
-#         ("""#####
-# #####
-# #####
-# #####
-# #####""", 30),
-#         (input, 279)
-#         ], part1)}')
+    print(f'part 1: {test([
+        ("""#...#
+.....
+.....
+.....
+#...#""", 1),
+        (""".#..#
+.....
+.....
+.#..#
+.....""", 1),
+        (""".....
+.....
+.##..
+.##..
+.....""", 1),
+        ("""#.###
+.##.#
+##.##
+.#.#.
+.##.#""", 1),
+        ("""#..#
+.##.
+.##.
+#..#""", 2),
+        ("""#...#
+.....
+..#.#
+.....
+#.#.#""", 2),
+        ("""#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#""", 2),
+        (""".##..
+.##.#
+.....
+#.##.
+..##.""", 2),
+        ("""#.#.#
+.....
+#.#.#
+.....
+#.#.#""", 5),
+        ("""#####
+#####
+#####
+#####
+#####""", 30),
+        (input, 279)
+        ], part1)}')
     
     
     print(f'part 2: {test([
@@ -166,5 +175,5 @@ if __name__ == '__main__':
 #######
 #######
 #######""", 196),
-        # (input, )
+        (input, 1110)
         ], part2)}')

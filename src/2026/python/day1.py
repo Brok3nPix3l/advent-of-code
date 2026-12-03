@@ -5,7 +5,7 @@ from helper import test
 
 
 def part1(input: str) -> int:
-    c = Counter(input)
+    c = Counter(input.split('\n'))
     mc = [int(id) for id, _ in c.most_common(3)]
     # print(mc)
     prod = reduce(lambda x, y: x * y, mc)
@@ -13,7 +13,7 @@ def part1(input: str) -> int:
 
 
 def part2(input: str) -> int:
-    c = Counter(input)
+    c = Counter(input.split('\n'))
     n = len(c)
     lc = [int(id) for id, _ in c.most_common()[n - 3:]]
     # print(lc)
@@ -25,7 +25,7 @@ if __name__ == '__main__':
     input = None
 
     with open(f'src/2026/resources/day1/real.txt', 'r') as file:
-        input = [l.replace('\n', '') for l in file.readlines()]
+        input = file.read()
 
     print(f'part 1: {test([(input, 20065374)], part1)}')
     print(f'part 2: {test([(input, 226130328)], part2)}')

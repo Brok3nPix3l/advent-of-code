@@ -20,7 +20,7 @@ def construct_next_color_distances_dict():
 NEXT_COLOR_DISTANCES = construct_next_color_distances_dict()
 
 
-def part1(program: str) -> str:
+def part1(program: str) -> int:
     steps = 0
     
     for c in program:
@@ -29,7 +29,7 @@ def part1(program: str) -> str:
     return steps
 
 
-def part2(program: str) -> str:
+def part2(program: str) -> int:
     steps = 0
     counter = Counter(program)
 
