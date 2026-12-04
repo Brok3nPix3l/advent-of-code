@@ -16,3 +16,12 @@ def test(inputs_and_expected: list[tuple[str, int]], program) -> str:
         message += f'\n{failure_messages}'
     
     return message
+
+
+def read_file(file_path: str) -> str:
+    sample_input = None
+            
+    with open(file_path, 'r') as buf:
+        sample_input = buf.read()
+
+    return sample_input
