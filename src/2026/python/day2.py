@@ -1,7 +1,7 @@
 from collections import defaultdict
 from collections import Counter
 
-from helper import test
+from helper import test, read_file, TestCase
 
 
 COLORS = 'roygbv'
@@ -47,24 +47,21 @@ def part2(program: str) -> int:
 
 
 if __name__ == '__main__':
-    input = None
+    real_input = read_file('src/2026/resources/day2-real.txt')
     
-    with open('src/2026/resources/day2/real.txt', 'r') as buf:
-        input = buf.read()
-
     print(f'part 1: {test([
-        ('obbvb', 16),
-        ('roygbv', 11),
-        ('vbgyor', 30),
-        ('vvvvvv', 35),
-        (input, 3397)
+        TestCase('obbvb', 16),
+        TestCase('roygbv', 11),
+        TestCase('vbgyor', 30),
+        TestCase('vvvvvv', 35),
+        TestCase(real_input, 3397, 'real')
         ], part1)}')
 
 
     print(f'part 2: {test([
-        ('rybryb', 32),
-        ('vrvbvg', 33),
-        ('groovyyoyo', 55),
-        ('roygbvroygbvroygbv', 103),
-        (input, 5515)
+        TestCase('rybryb', 32),
+        TestCase('vrvbvg', 33),
+        TestCase('groovyyoyo', 55),
+        TestCase('roygbvroygbvroygbv', 103),
+        TestCase(real_input, 5515, 'real')
         ], part2)}')

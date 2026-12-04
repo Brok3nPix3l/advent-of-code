@@ -1,7 +1,7 @@
 from collections import Counter
 from functools import reduce
 
-from helper import test
+from helper import test, read_file, TestCase
 
 
 def part1(input: str) -> int:
@@ -22,10 +22,17 @@ def part2(input: str) -> int:
 
 
 if __name__ == '__main__':
-    input = None
+    sample_input = read_file('src/2026/resources/day1-sample.txt')
+    real_input = read_file('src/2026/resources/day1-real.txt')
+    
+    
+    print(f'part 1: {test([
+        TestCase(sample_input, 186276, 'sample'),
+        TestCase(real_input, 20065374, 'real')
+        ], part1)}')
 
-    with open(f'src/2026/resources/day1/real.txt', 'r') as file:
-        input = file.read()
-
-    print(f'part 1: {test([(input, 20065374)], part1)}')
-    print(f'part 2: {test([(input, 226130328)], part2)}')
+    
+    print(f'part 2: {test([
+        TestCase(sample_input, 193050, 'sample'),
+        TestCase(real_input, 226130328, 'real')
+        ], part2)}')

@@ -1,11 +1,21 @@
-def test(inputs_and_expected: list[tuple[str, int]], program) -> str:
+from dataclasses import dataclass
+
+
+@dataclass
+class TestCase:
+    input: str
+    expected: int
+    name: str | None = None
+
+
+def test(testcases: list[TestCase], program) -> str:
     attempted = 0
     failure_messages = []
 
-    for input, expected in inputs_and_expected:
-        res = program(input)
-        if res != expected:
-            failure_messages.append((input, f'expected {expected}', f'got {res}'))
+    for testcase in testcases:
+        res = program(testcase.input)
+        if res != testcase.expected:
+            failure_messages.append((f'{testcase.name if testcase.name else testcase.input}', f'expected {testcase.expected}', f'got {res}'))
 
         attempted += 1
 
