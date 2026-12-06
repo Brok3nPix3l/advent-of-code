@@ -1,10 +1,8 @@
 from re import search, compile
-from collections import defaultdict
 
 from helper import test, read_file, TestCase
 
 
-memo = defaultdict(list)
 seen = set()
 APPEND_BUTTON_PATTERN = compile(r'\[(\d)\]')
 MULTIPLY_BUTTON_PATTERN = compile(r'\[\*(\d)\]')
@@ -13,26 +11,33 @@ REPLACE_BUTTON_PATTERN = compile(r'\[(\d)->(\d)\]')
 
 
 def part1(input: str) -> int:
-    # dfs + memoization
+    # bfs + visited set
     # record each display value and how many buttons have been pressed to reach it
-    # if < 3 buttons have been pressed for a given display value, try pressing all buttons again
-    global memo
+    # if 3 buttons have been pressed for a given display value, stop pressing buttons
+    global seen
 
-    memo = defaultdict(list)
-    memo[0].append([])
+    seen = set()
+    seen.add(0)
     buttons = input.split(' ')
-    dfs(buttons, 0, [])
+    queue = [(button, 0, 0) for button in buttons]
+    while queue:
+        button, display_value, buttons_pressed = queue.pop()
+        cur_val = press(button, display_value)
+        seen.add(cur_val)
+        if buttons_pressed >= 2:
+            continue
 
-    # for num in sorted([k for k in memo]):
-    #     print(f'{num}: {memo[num]}')
+        queue.extend((button, cur_val, buttons_pressed + 1) for button in buttons)
+
+    # print(list(sorted(seen)))
     
-    return sum((k for k in memo))
+    return sum(seen)
 
 
 def part2(input: str) -> int:
-    # dfs + memoization
-    # record each display value and how many buttons have been pressed to reach it
-    # if len(str(display_value)) >= 5, stop pressing buttons
+    # bfs + visited set
+    # record each display value seen
+    # if display_value has already been seen, or display_value >= 10000, stop pressing buttons
     global seen
 
     seen = set()
@@ -49,19 +54,9 @@ def part2(input: str) -> int:
         queue.extend((button, cur_val) for button in buttons)
         
 
-    # print(list(sorted([k for k in seen])))
+    # print(list(sorted(seen)))
     
-    return sum((k for k in seen))
-
-
-def dfs(buttons: list[str], display_value: int, buttons_pressed: list[str]) -> None:
-    if len(buttons_pressed) >= 3:
-        return
-    
-    for button in buttons:
-        cur_val = press(button, display_value)
-        memo[cur_val].append(buttons_pressed + [button])
-        dfs(buttons, cur_val, buttons_pressed + [button])
+    return sum(seen)
 
 
 def press(button: str, display_value: int) -> int:
