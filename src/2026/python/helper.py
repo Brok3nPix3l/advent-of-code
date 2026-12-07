@@ -4,7 +4,7 @@ from dataclasses import dataclass
 @dataclass
 class TestCase:
     input: str
-    expected: int
+    expected: int | str
     name: str | None = None
 
 
