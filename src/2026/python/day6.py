@@ -34,10 +34,11 @@ def part1(manual: str) -> int:
 
 def part2(manual: str) -> str:
     """
-    Same as part 1, but start at lights 1, 2, and 3, and stop once we reach light 2026
+    Traverse entire grid starting with any corner, and record relative coordinates
+    Check if the difference between the relative coordinates of the known points (1, 2, and 3) match the differences between the relative coordinates
+    Try all 8 possible grid arrangements until one of them matches
     
-    compute the area of the grid given the length of the input
-    track the current position of each light as we traverse
+    Return the fixed position of the target light by starting at a known light's fixed position, subtracting its relative position, and adding the target light's relative position
     """
 
     seen = set()
