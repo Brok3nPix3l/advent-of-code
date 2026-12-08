@@ -165,10 +165,10 @@ if __name__ == '__main__':
     sample_input = read_file('src/2026/resources/day6-sample.txt')
     real_input = read_file('src/2026/resources/day6-real.txt')
 
-    # print(test([
-    #     (TestCase(sample_input, 6, 'sample')),
-    #     (TestCase(real_input, 1582, 'real'))
-    # ], part1))
+    print(test([
+        (TestCase(sample_input, 6, 'sample')),
+        (TestCase(real_input, 1582, 'real'))
+    ], part1))
     
     
     print(test([
