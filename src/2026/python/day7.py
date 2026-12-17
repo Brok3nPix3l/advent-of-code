@@ -32,49 +32,24 @@ def part2(instructions: str) -> str:
         
         if description.startswith('at'):
             x, y = description.split('at ')[1].split(',')
-            s.add(Real(f'{location}'))
+            s.add(Real(f'{location}_X') == x,
+                  Real(f'{location}_Y') == y)
         elif description.startswith('between'):
             between_location_a, between_location_b = description.split('between ')[1].split(' and ')
-            between_location_a_coords = dfs(between_location_a)
-            if not between_location_a_coords:
-                return None
-            
-            between_location_b_coords = dfs(between_location_b)
-            if not between_location_b_coords:
-                return None
-            
-            x1, y1 = between_location_a_coords
-            x2, y2 = between_location_b_coords
-            return ((x1 + x2) // 2, (y1 + y2) // 2)
+            s.add(2 * Real(f'{location}_X') == Real(f'{between_location_a}_X') + Real(f'{between_location_b}_X'),
+                  2 * Real(f'{location}_Y') == Real(f'{between_location_a}_Y') + Real(f'{between_location_b}_Y'))
         else:
             offset, offset_location = description.split(' from ')
-            offset_location_coords = dfs(offset_location)
-            if not offset_location_coords:
-                return None
-            
             dx, dy = [int(c) for c in offset.split(',')]
-            ox, oy = offset_location_coords
-            return (ox + dx, oy + dy)
+            s.add(Real(f'{location}_X') == Real(f'{offset_location}_X') + dx,
+                  Real(f'{location}_Y') == Real(f'{offset_location}_Y') + dy)
 
-    x_pos = dfs_part_2('X')
-    if not x_pos:
+    if s.check() != sat:
         return ''
     
-    return ','.join(str(c) for c in x_pos)
+    model = s.model()
+    return f'{model[Real('X_X')]},{model[Real('X_Y')]}'
 
-
-def parse_locations(instruction: str) -> list[str] | None:
-    location, description = instruction.split(' is ')
-    
-    locations = [location]
-    if description.startswith('at'):
-        pass
-    elif description.startswith('between'):
-        locations.extend(description.split('between ')[1].split(' and '))
-    else:
-        locations.append(description.split(' from ')[1])
-
-    return locations
 
 @cache
 def dfs(location: str) -> tuple[int, int] | None:
