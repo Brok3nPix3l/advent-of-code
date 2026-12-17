@@ -165,13 +165,13 @@ if __name__ == '__main__':
     sample_input = read_file('src/2026/resources/day6-sample.txt')
     real_input = read_file('src/2026/resources/day6-real.txt')
 
-    print(test([
+    print(f'part 1: {test([
         (TestCase(sample_input, 6, 'sample')),
         (TestCase(real_input, 1582, 'real'))
-    ], part1))
+    ], part1)}')
     
     
-    print(test([
+    print(f'part 2: {test([
         (TestCase("""11,20
 10,22
 12,20
@@ -182,4 +182,4 @@ if __name__ == '__main__':
 56,35
 2026
 """ + real_input, '45,38', 'real'))
-    ], part2))
+    ], part2)}')

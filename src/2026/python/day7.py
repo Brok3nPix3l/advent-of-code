@@ -86,12 +86,14 @@ def dfs(location: str) -> tuple[int, int] | None:
         
 
 if __name__ == '__main__':
-    # sample_input = read_file('src/2026/resources/day7-sample')
+    sample_input = read_file('src/2026/resources/day7-sample')
     real_input = read_file('src/2026/resources/day7-real')
 
-    # print(test([
-    #     (TestCase(sample_input, '10185,13797', 'sample')),
-    #     (TestCase(real_input, '14260,19169', 'real'))
-    # ], part1))
+    print(f'part 1: {test([
+        (TestCase(sample_input, '10185,13797', 'sample')),
+        (TestCase(real_input, '14260,19169', 'real'))
+    ], part1)}')
 
-    print(part2(real_input))
+    print(f'part 2: {test([
+        (TestCase(real_input, '14150,13947', 'real'))
+    ], part2)}')
